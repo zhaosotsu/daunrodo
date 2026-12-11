@@ -1,0 +1,5 @@
+# 必需：B 站解析 / 下载
+requests>=2.28
+
+# 可选：小红书功能（扫码登录 + 抓取笔记）
+#   pip install playwright
