@@ -736,11 +736,14 @@
     const d = st.daemon || {};
     const m = st.music || {};
     const rows = [];
+    // FFmpeg 只显示版本号，完整路径放在 title 里，避免整行都是本机路径
+    const m2 = /(\d+\.\d+(?:\.\d+)?)/.exec(st.ffmpeg_version || '');
+    const ffVer = m2 ? m2[1] : '';
     const ff = st.ffmpeg
-      ? esc(st.ffmpeg) + (st.ffmpeg_version ? ' · ' + esc(st.ffmpeg_version) : '')
+      ? ('已找到' + (ffVer ? ' · v' + esc(ffVer) : ''))
       : '未找到（大视频会退化成整段 MP4）';
     rows.push(`<div class="stat-row"><span class="k">FFmpeg</span>` +
-      `<span class="v ${st.ffmpeg ? 'ok' : ''}">${ff}</span></div>`);
+      `<span class="v ${st.ffmpeg ? 'ok' : ''}" title="${esc(st.ffmpeg || '')}">${ff}</span></div>`);
     const music = m.available
       ? `运行中 · 127.0.0.1:${esc(String(m.port || ''))}`
       : esc(m.error || '未启动');
